@@ -2,7 +2,7 @@
 
 A fashion e-commerce backend built with **Java 21, Spring Boot and PostgreSQL**, with a simple HTML/JavaScript storefront and admin panel.
 
-**Live Demo:** https://your-render-link.onrender.com
+**Live Demo:** (https://stylesync-t7r2.onrender.com)
 *The first load can take about a minute because the free server sleeps when idle.*
 
 > **Status:** work in progress. There is no AI feature yet. The project was renamed from *StyleSync-AI* to *StyleSync*, and AI-based style suggestions are a future plan.
