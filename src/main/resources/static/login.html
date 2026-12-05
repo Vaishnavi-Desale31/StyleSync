@@ -114,6 +114,16 @@
             color: #a45b45;
             text-decoration: none;
         }
+
+        .forgot-link {
+            margin-top: 10px;
+            text-align: right;
+            font-size: 14px;
+        }
+
+        .forgot-link a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 
@@ -142,6 +152,10 @@
                 autocomplete="current-password"
                 required
         >
+
+        <div class="forgot-link">
+            <a href="/forgotpassword.html">Forgot password?</a>
+        </div>
 
         <button type="submit" id="login-button">Log In</button>
     </form>
