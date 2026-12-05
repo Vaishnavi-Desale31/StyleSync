@@ -2,7 +2,7 @@
 
 A fashion e-commerce backend built with **Java 21, Spring Boot and PostgreSQL**, with a simple HTML/JavaScript storefront and admin panel.
 
-**Live Demo:** (https://stylesync-t7r2.onrender.com)
+**Live Demo:** [stylesync-t7r2.onrender.com](https://stylesync-t7r2.onrender.com)
 *The first load can take about a minute because the free server sleeps when idle.*
 
 > **Status:** work in progress. There is no AI feature yet. The project was renamed from *StyleSync-AI* to *StyleSync*, and AI-based style suggestions are a future plan.
@@ -52,11 +52,15 @@ Java 21, Spring Boot 4, Spring Data JPA / Hibernate, Spring Security, JWT (jjwt)
 
 **You need:** JDK 21 and PostgreSQL.
 
-1. Create the database:
-   ```sql
-   CREATE DATABASE stylesync_ai;
-   ```
-2. Set environment variables. This repo never stores secrets.
+### 1. Create the database
+
+```sql
+CREATE DATABASE stylesync_ai;
+```
+
+### 2. Set environment variables
+
+This repo never stores secrets.
 
 | Variable | Purpose |
 |---|---|
@@ -64,17 +68,30 @@ Java 21, Spring Boot 4, Spring Data JPA / Hibernate, Spring Security, JWT (jjwt)
 | `JWT_SECRET` | Base64 secret used to sign JWTs |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | Razorpay **test** keys (optional) |
 | `APP_DEMO_PAYMENT_ENABLED` | `true` to enable the demo payment button |
+| `APP_BASE_URL` | Public site address used in password reset links (default `http://localhost:8080`; set it on your host, e.g. Render) |
 
 PowerShell example:
-   ```powershell
-   $env:DB_PASSWORD = "your-db-password"
-   $env:JWT_SECRET  = "your-base64-secret"
-   ```
-3. Start the app (the `dev` profile seeds demo products):
-   ```powershell
-   .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev"
-   ```
-4. Open `http://localhost:8080/register.html`, create an account, then log in.
+
+```powershell
+$env:DB_PASSWORD = "your-db-password"
+$env:JWT_SECRET  = "your-base64-secret"
+```
+
+### 3. Start the app
+
+The `dev` profile seeds demo products:
+
+```powershell
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev"
+```
+
+### 4. Open the site
+
+Open `http://localhost:8080/register.html`, create an account, then log in.
+
+### Testing password reset
+
+Emails are not sent yet. On the login page click **Forgot password?**, enter your email, then copy the `/resetpassword.html?token=...` link from the application log (console) and open it in your browser. Reset links expire after 30 minutes and work only once.
 
 ### Making an admin
 
@@ -97,7 +114,7 @@ $env:DB_PASSWORD = "your-db-password"
 
 ## Main API endpoints
 
-All endpoints except auth and public product reads need `Authorization: Bearer <token>`.
+All endpoints except `/api/auth/**` need `Authorization: Bearer <token>`. Product reads are open to any logged-in user; changing products or categories needs the `ADMIN` role.
 
 | Area | Endpoints |
 |---|---|
