@@ -23,6 +23,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/stylesync_ai
       DB_PASSWORD: ${DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-not-configured}
       APP_SEED_DEMO_DATA: "false"
       APP_DEMO_PAYMENT_ENABLED: "true"
       SPRING_JPA_SHOW_SQL: "false"
