@@ -1,11 +1,9 @@
 # StyleSync
 
-A fashion e-commerce backend built with **Java 21, Spring Boot and PostgreSQL**, with a simple HTML/JavaScript storefront and admin panel.
+A fashion e-commerce application built with **Java 21, Spring Boot, PostgreSQL and Spring AI**, with a simple HTML/JavaScript storefront, admin panel and an AI order assistant.
 
 **Live Demo:** [stylesync-t7r2.onrender.com](https://stylesync-t7r2.onrender.com)
 *The first load can take about a minute because the free server sleeps when idle.*
-
-> **Status:** work in progress. There is no AI feature yet. The project was renamed from *StyleSync-AI* to *StyleSync*, and AI-based style suggestions are a future plan.
 
 ## Features
 
@@ -16,9 +14,13 @@ A fashion e-commerce backend built with **Java 21, Spring Boot and PostgreSQL**,
 - **Delivery address snapshot:** the customer picks a saved address at checkout. The address and customer details are copied onto the order, so editing or deleting the saved address later never changes an existing order.
 - **Order management:** order history, cancellation, status history, and an admin screen to move orders through `PLACED → CONFIRMED → SHIPPED → OUT_FOR_DELIVERY → DELIVERED`.
 - **Price comparison:** price offers per product from different platforms (demo data).
+- **AI order assistant:** logged-in customers can ask about their recent orders and store rules in a chat window. It uses Spring AI with Google Gemini, sees only that customer's five latest orders (no name, email, phone or address), and cannot change anything.
 - **Money handling:** `BigDecimal` for all amounts, and the server always takes prices from the database, never from the client.
 
 ## Screenshots
+
+### AI Order Assistant
+![AI order assistant](docs/screenshots/chatbot.png)
 
 ### Landing Page
 ![Landing page](docs/screenshots/front.png)
@@ -44,9 +46,12 @@ A fashion e-commerce backend built with **Java 21, Spring Boot and PostgreSQL**,
 ### Admin - Order Status
 ![Admin orders](docs/screenshots/admin-orders.png)
 
+### CI/CD Pipeline
+![CI/CD pipeline](docs/screenshots/cicd.png)
+
 ## Tech stack
 
-Java 21, Spring Boot 4, Spring Data JPA / Hibernate, Spring Security, JWT (jjwt), PostgreSQL, Razorpay Java SDK, JUnit 5, Mockito, Maven. Deployed on Render.
+Java 21, Spring Boot 4, Spring Data JPA / Hibernate, Spring Security, JWT (jjwt), PostgreSQL, Razorpay Java SDK, Spring AI with Google Gemini, JUnit 5, Mockito, Maven, Docker, GitHub Actions. Deployed on Render.
 
 ## Run it locally
 
@@ -66,6 +71,8 @@ This repo never stores secrets.
 |---|---|
 | `DB_PASSWORD` | PostgreSQL password for user `postgres` |
 | `JWT_SECRET` | Base64 secret used to sign JWTs |
+| `GEMINI_API_KEY` | Google Gemini API key for the chat assistant. The app needs a value to start; the chat works only with a real key |
+| `GEMINI_MODEL` | Gemini model name (optional) |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | Razorpay **test** keys (optional) |
 | `APP_DEMO_PAYMENT_ENABLED` | `true` to enable the demo payment button |
 | `APP_BASE_URL` | Public site address used in password reset links (default `http://localhost:8080`; set it on your host, e.g. Render) |
@@ -75,6 +82,7 @@ PowerShell example:
 ```powershell
 $env:DB_PASSWORD = "your-db-password"
 $env:JWT_SECRET  = "your-base64-secret"
+$env:GEMINI_API_KEY = "your-gemini-key"
 ```
 
 ### 3. Start the app
@@ -103,6 +111,22 @@ UPDATE users SET role = 'ADMIN' WHERE email = 'you@example.com';
 
 Log in again, then open `http://localhost:8080/admin.html`.
 
+## Run with Docker Compose
+
+This starts the app and PostgreSQL together. Set `DB_PASSWORD`, `JWT_SECRET` and `GEMINI_API_KEY` first.
+
+```powershell
+docker compose up --build
+```
+
+## CI/CD
+
+GitHub Actions runs on every pull request and every push to `main`:
+
+1. Build the project and run the tests against a PostgreSQL service.
+2. Check that the Docker image builds.
+3. On a push to `main` only, trigger a Render deploy through a deploy hook.
+
 ## Run the tests
 
 The integration tests need PostgreSQL and a database named `stylesync_ai_test`.
@@ -124,6 +148,7 @@ All endpoints except `/api/auth/**` need `Authorization: Bearer <token>`. Produc
 | Cart | `POST /api/cart`, `GET /api/cart/{cartId}`, `POST/PUT/DELETE /api/cart/{cartId}/items...` |
 | Orders | `POST /api/orders/cod/{cartId}`, `POST /api/orders/buy-now`, `GET /api/orders`, `GET /api/orders/{id}`, `POST /api/orders/{id}/cancel` |
 | Payments | `POST /api/payments/razorpay/orders/{cartId}`, `POST /api/payments/razorpay/verify`; dev only: `/api/payments/demo/...`, `/api/payments/mock/...` |
+| Chat | `POST /api/chat` with `{ "message": "Where is my order?" }` |
 | Admin | `GET /api/admin/orders`, `PATCH /api/admin/orders/{id}/status` |
 
 ### Checkout request body
@@ -146,6 +171,7 @@ A missing `addressId` returns **400**. An address that does not exist or belongs
 
 - Password reset emails are not sent yet. The reset link is only written to the application log.
 - More tests are needed for account/address management, admin order management and the password reset flow.
+- Chat memory is kept in the application's memory, so it is lost on restart.
 - AI-based style suggestions are planned but not built.
 
 ## Author
