@@ -17,6 +17,30 @@ A fashion e-commerce application built with **Java 21, Spring Boot, PostgreSQL a
 - **AI order assistant:** logged-in customers can ask about their recent orders and store rules in a chat window. It uses Spring AI with Google Gemini, sees only that customer's five latest orders (no name, email, phone or address), and cannot change anything.
 - **Money handling:** `BigDecimal` for all amounts, and the server always takes prices from the database, never from the client.
 
+## System Architecture
+
+```mermaid
+flowchart TD
+    client["Shopper / Admin<br/>(HTML + JavaScript)"]
+    security["Spring Security<br/>JWT filter and roles"]
+
+    api["REST controllers<br/>Auth, account, products, cart, wishlist,<br/>orders, payments, chat, price comparison"]
+
+    services["Service layer<br/>business rules"]
+    repos["Spring Data JPA repositories"]
+    db[("PostgreSQL")]
+    razorpay["Razorpay (test mode)"]
+    gemini["Google Gemini<br/>via Spring AI"]
+
+    client --> security
+    security --> api
+    api --> services
+    services --> repos
+    repos --> db
+    services -->|payments| razorpay
+    services -->|order assistant| gemini
+```
+
 ## Screenshots
 
 ### AI Order Assistant
