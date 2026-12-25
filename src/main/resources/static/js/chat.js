@@ -37,9 +37,14 @@
     show("StyleSync", "Hi! Ask me about your orders or our store.");
 
     toggle.addEventListener("click", () => {
+        // Session ended: remove the chat and its order history
+        if (!sessionStorage.getItem("accessToken")) {
+            panel.remove();
+            toggle.remove();
+            return;
+        }
         panel.style.display = panel.style.display === "none" ? "flex" : "none";
     });
-
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
         const message = input.value.trim();

@@ -31,7 +31,12 @@ public class ChatService {
             - Payment options: Cash on Delivery and Razorpay (currently test mode).
             - Order stages: PLACED, CONFIRMED, SHIPPED, OUT_FOR_DELIVERY, DELIVERED.
             - An order can be cancelled from My Orders while it is PAYMENT_PENDING, PLACED or CONFIRMED.
-            - Saved addresses are managed on the Account page.
+            - To add a product, click Add to Cart on it in Shop, then open My Cart and click
+              Proceed to Checkout. Buy Now buys a single product directly.
+            - Items in a placed order cannot be edited or swapped. The customer can cancel it,
+              if its status allows, and place a new order.
+            - Saved and default addresses are under Delivery Addresses on the My Account page.
+              You cannot see them; for privacy, tell the customer to check there.
 
             Rules:
             - Use only the store facts and the order list below. If the answer is not there,
