@@ -19,27 +19,7 @@ A fashion e-commerce application built with **Java 21, Spring Boot, PostgreSQL a
 
 ## System Architecture
 
-```mermaid
-flowchart TD
-    client["Shopper / Admin<br/>(HTML + JavaScript)"]
-    security["Spring Security<br/>JWT filter and roles"]
-
-    api["REST controllers<br/>Auth, account, products, cart, wishlist,<br/>orders, payments, chat, price comparison"]
-
-    services["Service layer<br/>business rules"]
-    repos["Spring Data JPA repositories"]
-    db[("PostgreSQL")]
-    razorpay["Razorpay (test mode)"]
-    gemini["Google Gemini<br/>via Spring AI"]
-
-    client --> security
-    security --> api
-    api --> services
-    services --> repos
-    repos --> db
-    services -->|payments| razorpay
-    services -->|order assistant| gemini
-```
+![StyleSync architecture](docs/screenshots/architecture.png)
 
 ## Screenshots
 
